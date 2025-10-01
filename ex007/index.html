@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;        
+        align-items: center;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .container{
+        padding: 30px;
+        text-align: center;
+        background-color: rgb(202, 164, 236);
+        border-radius: 5px;
+        box-shadow: 10px 10px rgba(197, 197, 197, 0.377);
+    }
+    
+    .res{
+        width: 250px;
+        padding: 30px;
+        background-color: rgb(70, 40, 97);
+        color: white;
+        border-radius: 10px;
+        box-shadow: 10px 10px rgba(82, 10, 92, 0.377);
+        
+    }
+
+    input{
+        width: 50px;
+        height: 30px;
+        border-radius: 10px;
+        border: 0;
+    }
+
+    .somar{
+        padding: 5px;
+        border: 0;
+        border-radius: 7px;
+        background-color: black;
+        color: white;
+        width: fit-content;
+        height: fit-content;
+    }
+</style>
+<body>
+
+    <div class="container">
+        <h1>Somando Valores</h1>
+        <input type="number" id="txtn1" name="txtn1" > +
+        <input type="number" id="txtn2" name="txtn2" >
+        <input type="button" value="Somar"  class="somar" id="soma">
+    </div>
+
+    <div class="res" id="res">
+        Resultado:
+    </div>
+
+    <script>
+        const botao = window.document.getElementById('soma')
+
+        botao.addEventListener('click', somar, cor)
+
+        function somar(){
+            const tn1= window.document.getElementById('txtn1')
+            const tn2 = window.document.getElementById('txtn2')
+            const res = window.document.getElementById('res')
+            const n1 = Number(tn1.value)
+            const n2 = Number(tn2.value)
+            const s = n1 + n2
+                
+            res.innerHTML = 'Resultado: A soma entre ' + n1 + '+'+ n2 + ' é ' + s     
+            
+            res.style.background = 'green'
+
+            if(tn1.value.length == 0 || tn2.value.length == 0){
+                alert('[ERRO] Faltam dados!')
+                res.innerHTML = 'Impossível somar!'
+                res.style.background = 'red'
+            }
+
+            
+        }
+
+        function cor(){
+            res.style.background = 'green'
+            
+        }
+    </script>
+
+    
+</body>
+</html>

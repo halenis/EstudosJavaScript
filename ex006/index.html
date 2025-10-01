@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        
+        font-family: Arial, Helvetica, sans-serif;     
+    }
+
+    
+    div#area{
+        display: flex;
+        justify-content: center;
+        align-items: center;    
+        width: 80vw;
+        height: 300px;
+        background-color: rgb(214, 143, 12);
+        border-radius: 50px;
+        transition: 0.7s;
+
+        font-size: 37pt;
+        color: white;
+
+    }
+</style>
+<body>
+    
+    <div id="area">Interaja...</div>
+
+    <script>
+
+        var area = window.document.getElementById('area')
+
+        area.addEventListener('click', clicar)
+        area.addEventListener('mouseenter', entrar)
+        area.addEventListener('mouseout', sair)
+        area.addEventListener('mousemove', mover)
+        
+
+        area.addEventListener('dblclick', duploClique)
+        
+        function duploClique(){
+            area.innerText = 'Clicou duas vezes!'
+            area.style.background = 'green'
+        }
+
+        function clicar(){            
+            area.innerText = 'Clicou!'
+            area.style.background = 'red'
+            
+            
+        }
+
+        function entrar(){
+            area.innerText = 'Entrou',
+            area.style.background = 'orange'
+        }
+
+        function sair() {
+            area.innerText = 'Saiu'
+            area.style.background = 'pink'
+        }
+
+        function mover(){
+            area.innerText = 'Movendo'
+            area.style.background = 'blue'
+        }
+    </script>
+    
+</body>
+</html>
